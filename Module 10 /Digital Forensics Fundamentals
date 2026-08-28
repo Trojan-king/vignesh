@@ -1,1 +1,106 @@
+## Digital Forensics Tools — Quick Notes
+
+### 1. FTK Imager
+
+**Purpose:** Disk acquisition + basic disk image analysis.
+
+* Used mainly for creating **disk images** of Windows systems.
+* GUI-based and easy to use.
+* Supports multiple image formats.
+* Can also browse/analyze image contents.
+
+**Short use:**
+
+> Windows Disk → **FTK Imager** → Disk Image → Analyze
+
+---
+
+### 2. Autopsy
+
+**Purpose:** Disk image analysis.
+
+* Open-source digital forensics platform.
+* Import a previously acquired disk image.
+* Performs detailed forensic analysis.
+
+**Important features:**
+
+* 🔎 Keyword search
+* 🗑️ Deleted file recovery
+* 📄 File metadata analysis
+* ⚠️ Extension mismatch detection
+* Browser/history analysis
+* Timeline analysis
+
+**Short use:**
+
+> Disk Image → **Autopsy** → Analyze artifacts → Find evidence
+
+---
+
+### 3. DumpIt
+
+**Purpose:** Memory acquisition.
+
+* Used to capture **RAM/memory images** from Windows systems.
+* Command-line utility.
+* Useful when investigating running processes and volatile evidence.
+
+**Short use:**
+
+> Windows RAM → **DumpIt** → Memory Image
+
+---
+
+### 4. Volatility
+
+**Purpose:** Memory image analysis.
+
+* Open-source memory forensics framework.
+* Analyzes memory dumps created by tools such as DumpIt.
+* Uses **plugins** to investigate different artifacts.
+* Supports Windows, Linux, macOS, and Android.
+
+**Short workflow:**
+
+> RAM → **DumpIt** → Memory Dump → **Volatility** → Analyze
+
+**Common investigation areas:**
+
+* Processes
+* Network connections
+* DLLs/modules
+* Command history
+* Users
+* Malware indicators
+
+---
+
+## ⭐ Remember This
+
+| Tool           | Main Purpose       | Type   |
+| -------------- | ------------------ | ------ |
+| **FTK Imager** | Acquire disk image | Disk   |
+| **Autopsy**    | Analyze disk image | Disk   |
+| **DumpIt**     | Acquire RAM image  | Memory |
+| **Volatility** | Analyze RAM image  | Memory |
+
+### Easy Memory Trick
+
+**FTK → Disk Take**
+**Autopsy → Disk Analyze**
+**DumpIt → RAM Take**
+**Volatility → RAM Analyze**
+
+### Basic Forensics Workflow
+
+```text
+COMPUTER
+   │
+   ├── Disk ──→ FTK Imager ──→ Disk Image ──→ Autopsy
+   │
+   └── RAM  ──→ DumpIt ──────→ Memory Dump ──→ Volatility
+```
+
+This is a good **quick-reference note for TryHackMe Digital Forensics**.
 
