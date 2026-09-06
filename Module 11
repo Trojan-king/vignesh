@@ -3,3 +3,10 @@ Logs were stored in below paths in Linux systems:
     /var/log/cron: Events related to cron jobs are stored in this location.
     /var/log/auth.log and /var/log/secure: Stores authentication-related logs.
     /var/log/kern: This file stores kernel-related events.
+--------------------------------------------------------------------------------
+Usage of IDS tools - SNORT
+Modification of rules 
+alert icmp any any -> 127.0.0.1 any (msg:"Loopback Ping Detected"; sid:10003; rev:1;)
+https://cdn-images.tryhackme.com/user-uploads/6645aa8c024f7893371eb7ac/room-content/6645aa8c024f7893371eb7ac-1725532438800.png
+To test the rule: sudo snort -q -l /var/log/snort -i lo -A alert_fast -c /etc/snort/snort.lua
+        
